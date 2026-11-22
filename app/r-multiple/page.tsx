@@ -17,6 +17,8 @@ import { buildGroupedJournalRows } from "@/lib/trade-utils";
 import { buildSummaryTrades } from "@/lib/journal-summary";
 import { RMultipleChart, type RTrade } from "@/components/r-multiple-chart";
 import { RMultipleRange } from "@/components/r-multiple-range";
+import { StopSlippagePanel } from "@/components/stop-slippage-panel";
+import { buildStopSlippage } from "@/lib/stop-slippage";
 import {
   RANGE_PRESETS,
   DEFAULT_RANGE_KEY,
@@ -217,6 +219,8 @@ export default async function RMultiplePage({ searchParams }: Props) {
         to={range.to}
         month={range.month}
       />
+
+      <StopSlippagePanel slips={buildStopSlippage(rows)} rangeLabel={rangeLabel} />
     </div>
   );
 }
