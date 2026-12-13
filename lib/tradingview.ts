@@ -104,6 +104,10 @@ export function tickerOf(
   return withoutExchange || journalSymbol;
 }
 
+/**
+ * Charts open on TradingCharts. Its URL needs an exchange id the browser does
+ * not have, so the link goes through /api/chart, which adds it and redirects.
+ */
 export function chartUrl(symbol: string): string {
-  return `https://www.tradingview.com/chart/?symbol=${encodeURIComponent(symbol)}`;
+  return `/api/chart?symbol=${encodeURIComponent(symbol)}`;
 }

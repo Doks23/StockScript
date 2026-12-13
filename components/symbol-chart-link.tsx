@@ -1,7 +1,7 @@
 "use client";
 
 /**
- * A journal symbol that opens its TradingView chart in a new tab.
+ * A journal symbol that opens its TradingCharts chart in a new tab.
  *
  * A symbol with no confirmed ticker asks for one first, then charts it and
  * remembers it - so the mapping gets filled in at the moment it is missed,
@@ -129,7 +129,7 @@ export function SymbolChartLink({
     e.preventDefault();
 
     const typed = window.prompt(
-      `TradingView ticker for "${symbol}"?\n\nExample: AVALON TECHNOLOGIES → AVALON`,
+      `Exchange ticker for "${symbol}"?\n\nExample: AVALON TECHNOLOGIES → AVALON`,
       guessTicker(symbol),
     );
     if (typed === null) return;
@@ -161,8 +161,8 @@ export function SymbolChartLink({
       onClick={handleClick}
       title={
         quoteSymbol
-          ? `${symbol} - open ${target} on TradingView`
-          : `Set the TradingView ticker for ${symbol}`
+          ? `${symbol} - open ${target} on TradingCharts`
+          : `Set the exchange ticker for ${symbol}`
       }
       className={className}
     >

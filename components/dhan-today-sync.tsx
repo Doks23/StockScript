@@ -275,7 +275,7 @@ export function DhanTodaySync({
                 Applied to {result.applied} trade{result.applied === 1 ? "" : "s"}
                 {typeof result.tickersAdded === "number" && result.tickersAdded > 0 && (
                   <span className="font-normal text-muted">
-                    &middot; {result.tickersAdded} TradingView ticker
+                    &middot; {result.tickersAdded} exchange ticker
                     {result.tickersAdded === 1 ? "" : "s"} filled in
                   </span>
                 )}

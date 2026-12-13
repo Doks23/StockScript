@@ -198,7 +198,7 @@ function TradesPageContent({ competitions }: { competitions: Competition[] }) {
   }, [filters]);
 
   /**
-   * Name every row the way TradingView does, from Dhan's security list.
+   * Name every row by its exchange ticker, from Dhan's security list.
    *
    * The journal falls back to the company name with its spaces stripped when a
    * symbol has no mapping - VATECHWABAG for VA TECH WABAG - which looks like a
@@ -219,7 +219,7 @@ function TradesPageContent({ competitions }: { competitions: Competition[] }) {
       if (!response.ok) {
         // A silent pass is something the user did not ask for, so a failure
         // stays quiet - the rows keep their fallback name, as before.
-        if (!silent) setToast(data.error || "Could not map symbols to TradingView tickers.");
+        if (!silent) setToast(data.error || "Could not map symbols to exchange tickers.");
       } else {
         // Written on the server, so the open page is holding a stale map.
         await refreshSymbolMap();
@@ -230,18 +230,18 @@ function TradesPageContent({ competitions }: { competitions: Competition[] }) {
         if (silent && !(data.added === 0 && unmapped.length > 0)) return;
         setToast(
           data.added
-            ? `Named ${data.added} symbol${data.added === 1 ? "" : "s"} the way TradingView does.` +
+            ? `Named ${data.added} symbol${data.added === 1 ? "" : "s"} by exchange ticker.` +
                 (unmapped.length
                   ? ` ${unmapped.length} still unmapped: ${unmapped.slice(0, 3).join(", ")}${unmapped.length > 3 ? "…" : ""} - click one to set it.`
                   : "")
             : unmapped.length
               ? `Nothing to map automatically. ${unmapped.length} symbol(s) are not in Dhan's list: ${unmapped.slice(0, 3).join(", ")}${unmapped.length > 3 ? "…" : ""}`
-              : "Every symbol is already named the way TradingView does.",
+              : "Every symbol already has its exchange ticker.",
         );
       }
     } catch (err) {
       if (!silent) {
-        setToast((err as Error).message || "Could not map symbols to TradingView tickers.");
+        setToast((err as Error).message || "Could not map symbols to exchange tickers.");
       }
     } finally {
       setMappingTickers(false);
@@ -611,9 +611,9 @@ function TradesPageContent({ competitions }: { competitions: Competition[] }) {
             <button
               onClick={() => mapTickers()}
               disabled={mappingTickers}
-              data-tip="Name every symbol the way TradingView does"
+              data-tip="Name every symbol by its exchange ticker"
               className="tip flex h-8 shrink-0 items-center gap-1.5 rounded-full border border-line bg-white px-1.5 text-[11px] text-slate-600 transition hover:bg-canvas disabled:opacity-50 sm:rounded-lg sm:px-2.5"
-              aria-label="Map symbols to TradingView tickers"
+              aria-label="Map symbols to exchange tickers"
             >
               <Tag size={14} className={mappingTickers ? "animate-pulse" : ""} />
               <span className="hidden 2xl:inline">Tickers</span>
