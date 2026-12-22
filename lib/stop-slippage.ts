@@ -46,6 +46,10 @@ export function buildStopSlippage(rows: GroupedTradeRow[]): StopSlip[] {
     if (!stopLeg || !(stopLeg.price > 0) || !(entry > 0)) continue;
 
     const direction = row.tradeType === "SHORT" ? -1 : 1;
+    // The initial stop sits on the loss side of entry. A fill past entry on the
+    // profit side means the stop was trailed up before it was hit, so the
+    // stop on file is stale and the gap to it is the trail, not slippage.
+    if (direction * (stopLeg.price - entry) > 0) continue;
     // Per share, worse-than-stop positive.
     const perShare = direction * (row.stopLoss - stopLeg.price);
     const riskPerShare = Math.abs(entry - row.stopLoss);

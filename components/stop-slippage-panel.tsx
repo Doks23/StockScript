@@ -71,7 +71,7 @@ export function StopSlippagePanel({ slips, rangeLabel }: { slips: StopSlip[]; ra
         <h2 className="font-display text-base font-semibold text-ink">Stop-loss slippage</h2>
         <p className="mt-0.5 text-xs text-muted">
           Exit fill vs your stop price, for trades tagged exit trigger &ldquo;SL&rdquo; ({rangeLabel}).
-          Positive = filled worse than the stop. Trailing SL exits are left out - their stop moved.
+          Positive = filled worse than the stop. Trailing SL exits, and stops that were trailed into profit, are left out - their stop moved.
         </p>
       </div>
 
